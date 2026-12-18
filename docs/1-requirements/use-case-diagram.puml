@@ -1,22 +1,31 @@
 @startuml use-case-diagram
 left to right direction
+skinparam shadowing false
 skinparam packageStyle rectangle
+skinparam actorBackgroundColor white
+skinparam usecaseBackgroundColor #F2F2F2
+skinparam defaultFontName Arial
 
-actor "Role One" as R1
-actor "Role Two" as R2
+actor Client
+actor Administrator
 
 rectangle "Beauty salon booking" {
-    usecase "Do Something" as UC1
-    usecase "Do Something Else" as UC2
-    usecase "Do a Third Thing" as UC3
-    usecase "Do a Fourth Thing" as UC4
+    usecase "Find Available Times" as UC1
+    usecase "Book Appointment" as UC2
+    usecase "Cancel Appointment" as UC3
+    usecase "Review Requests" as UC4
+    usecase "Complete Visit" as UC5
+    usecase "Track Appointment" as UC6
 }
 
-actor "External\nSystem" as Ext <<system>>
+actor "Email Service" as Mail <<system>>
 
-R1 -- UC1
-R1 -- UC2
-R2 -- UC3
-R2 -- UC4
-UC2 -- Ext
+Client -- UC1
+Client -- UC6
+Client -- UC3
+Client -- UC2
+Administrator -- UC4
+Administrator -- UC5
+UC2 -- Mail
+UC4 -- Mail
 @enduml

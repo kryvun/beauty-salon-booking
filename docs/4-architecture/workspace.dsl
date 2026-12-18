@@ -1,55 +1,53 @@
-workspace "Beauty salon booking" "System description" {
+workspace "Beauty salon booking" "Appointment requests for one salon" {
     model {
-        roleOne = person "Role One" "Goal of the first person"
-        roleTwo = person "Role Two" "Goal of the second person"
-
-        systemA = softwareSystem "Beauty salon booking" "System responsibility" {
-            client = container "Client" "Client responsibility" "Client technology" "Browser"
-            service = container "Service" "Service responsibility" "Service technology"
-            dataStore = container "Data Store" "Data to remember" "Storage technology" "Database"
+        client = person "Client" "Requests a visit and checks its status."
+        admin = person "Administrator" "Chooses which requests to confirm."
+        salon = softwareSystem "Beauty salon booking" "Manages appointment requests and the salon schedule." {
+            web = container "Web App" "Shows available times, requests and decisions." "HTML, JavaScript" "Browser"
+            api = container "API" "Checks times and applies appointment rules." "Python"
+            db = container "Database" "Stores shifts, appointments and outgoing messages." "SQLite" "Database"
         }
-
-        externalService = softwareSystem "External System" "External responsibility" "External"
-
-        roleOne -> client "First goal"
-        roleTwo -> client "Second goal"
-        client -> service "Operation" "Protocol"
-        service -> dataStore "Data operation" "Query language"
-        service -> externalService "External operation" "Protocol"
+        mail = softwareSystem "Email Service" "Delivers messages to clients." "External"
+        client -> web "Requests or cancels a visit via"
+        admin -> web "Reviews requests and records visits via"
+        web -> api "Submits requests and reads results from" "JSON/HTTP"
+        api -> db "Reads the schedule and saves decisions in" "SQL"
+        api -> mail "Sends receipts and decisions via" "SMTP"
     }
-
     views {
-        systemContext systemA "context" {
+        systemContext salon "context" {
             include *
             autolayout tb
         }
-        container systemA "containers" {
+        container salon "containers" {
             include *
             autolayout tb
         }
         styles {
             element "Person" {
                 shape Person
-                background #08427b
+                background #51364f
                 color #ffffff
             }
             element "Software System" {
-                background #1168bd
-                color #ffffff
-            }
-            element "External" {
-                background #8a8a8a
+                background #8b435a
                 color #ffffff
             }
             element "Container" {
-                background #438dd5
+                background #88435b
                 color #ffffff
             }
             element "Database" {
                 shape Cylinder
+                background #196360
+                color #ffffff
             }
             element "Browser" {
                 shape WebBrowser
+            }
+            element "External" {
+                background #505b6c
+                color #ffffff
             }
         }
     }
